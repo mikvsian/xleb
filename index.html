@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Между Хлебом — Сэндвич-шоп | Выборг</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- ПЕРВЫЙ ЭКРАН (ТОЧНО ПО МАКЕТУ) -->
+  <section class="first-screen">
+    <div class="hero-wrapper">
+      <div class="top-controls reveal-el">
+        <button class="icon-btn" onclick="openDemoModal('Поиск по меню', 'В полной версии здесь открывается мгновенный поиск по ингредиентам, соусам и напиткам.')" aria-label="Поиск">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ece6dc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+        </button>
+
+        <button class="icon-btn" onclick="openDemoModal('Между Хлебом • Выборг', 'Адрес: ул. Пионерская, 4\nРежим работы: ежедневно 09:00–21:00\nВ полной версии здесь — переход в ВК, маршрут на Картах и звонок в кафе.')" aria-label="Меню">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ece6dc" stroke-width="2.6" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+
+      <video id="hero-video" class="hero-video reveal-el" autoplay muted loop playsinline preload="auto">
+  <source src="./hero.mp4" type="video/mp4">
+</video>
+
+    </div>
+
+    <div class="first-screen-content">
+      <h1 class="main-title reveal-el">Авторские сэндвичи на мягкой бриоши</h1>
+      <p class="sub-title reveal-el">
+        Свежие начинки из смокера, домашние лимонады и пасты. Соберите предзаказ за 15 секунд — приготовим к вашему приходу.
+      </p>
+
+      <div class="info-row promo-row reveal-el">
+        <img src="./fire.png" alt="Акция">
+        <div class="promo-text">Скидка 20% по будням на все сэндвичи</div>
+      </div>
+
+      <div class="info-row address-row reveal-el">
+        <img src="./gps.png" alt="Адрес">
+        <div class="address-text">Выборг, Пионерская, 4 • <span>09:00–21:00</span></div>
+      </div>
+
+      <div class="categories-grid reveal-el">
+        <div class="cat-row">
+          <button class="cat-btn btn-all" onclick="goToSecondScreen('Все меню')">все</button>
+          <button class="cat-btn btn-pasta" onclick="goToSecondScreen('Пасты и салаты')">пасты/салаты</button>
+        </div>
+        <div class="cat-row">
+          <button class="cat-btn btn-sandwiches" onclick="goToSecondScreen('Авторские сэндвичи')">сэндвичи</button>
+          <button class="cat-btn btn-drinks" onclick="goToSecondScreen('Лимонады и кофе')">лимонады/кофе</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ОГОНЬ ВНИЗУ ПЕРВОГО ЭКРАНА (НЕ ПРОПАДАЕТ ПРИ СКРОЛЛЕ) -->
+    <div class="fire-divider">
+      <img src="./realfire.png" alt="Огонь">
+    </div>
+  </section>
+
+  <!-- ВТОРОЙ ЭКРАН (ТАКОЙ ЖЕ ЦВЕТ ФОНА, ЗАГЛУШКА МЕНЮ) -->
+  <section id="second-screen" class="second-screen">
+    <div class="section-header reveal-el">
+      <h2 id="second-screen-title" class="section-title">Хиты меню</h2>
+      <span class="demo-badge">ДЕМО-ЭКРАН</span>
+    </div>
+
+    <div class="menu-card reveal-el">
+      <div class="card-top">
+        <div class="card-title">Сэндвич «Вителло Тоннато»</div>
+        <span class="card-tag">Хит на бриоши</span>
+      </div>
+      <p class="card-desc">
+        Пышная булочка бриошь, нежная рваная говядина, свежие овощи, микс салатов и фирменный соус из тунца.
+      </p>
+      <div class="cut-toggle" onclick="this.classList.toggle('active')">
+        🔪 Разрезать пополам
+      </div>
+      <div class="card-bottom">
+        <div class="card-price">450 ₽</div>
+        <button class="add-btn" onclick="addDemoItem('Сэндвич «Вителло Тоннато»', 450)">+ В заказ</button>
+      </div>
+    </div>
+
+    <div class="menu-card reveal-el">
+      <div class="card-top">
+        <div class="card-title">Сэндвич «Мортаделла-Песто»</div>
+        <span class="card-tag">Бриошь</span>
+      </div>
+      <p class="card-desc">
+        Мягкая бриошь, итальянская мортаделла, соус песто, дробленые фисташки, капля мёда и крем-пармезан.
+      </p>
+      <div class="cut-toggle" onclick="this.classList.toggle('active')">
+        🔪 Разрезать пополам
+      </div>
+      <div class="card-bottom">
+        <div class="card-price">420 ₽</div>
+        <button class="add-btn" onclick="addDemoItem('Сэндвич «Мортаделла-Песто»', 420)">+ В заказ</button>
+      </div>
+    </div>
+
+    <div class="menu-card reveal-el">
+      <div class="card-top">
+        <div class="card-title">Сэндвич с рваной свининой Дор Блю</div>
+        <span class="card-tag">Из смокера</span>
+      </div>
+      <p class="card-desc">
+        Томленая свинина из смокера, пикантный сыр дор блю, карамелизированный лук и авторский соус на бриоши.
+      </p>
+      <div class="cut-toggle" onclick="this.classList.toggle('active')">
+        🔪 Разрезать пополам
+      </div>
+      <div class="card-bottom">
+        <div class="card-price">470 ₽</div>
+        <button class="add-btn" onclick="addDemoItem('Сэндвич с рваной свининой Дор Блю', 470)">+ В заказ</button>
+      </div>
+    </div>
+
+    <div class="menu-card reveal-el">
+      <div class="card-top">
+        <div class="card-title">Паста казаречче со свининой</div>
+        <span class="card-tag">Паста</span>
+      </div>
+      <p class="card-desc">
+        Домашняя паста со свининой из смокера, жареными вешенками, трюфельной пастой и выдержанным пармезаном.
+      </p>
+      <div class="card-bottom">
+        <div class="card-price">460 ₽</div>
+        <button class="add-btn" onclick="addDemoItem('Паста казаречче со свининой', 460)">+ В заказ</button>
+      </div>
+    </div>
+
+    <div class="menu-card reveal-el">
+      <div class="card-top">
+        <div class="card-title">Домашний цитрусовый лимонад</div>
+        <span class="card-tag">Своего пр-ва</span>
+      </div>
+      <p class="card-desc">
+        Освежающий авторский лимонад собственного производства на основе натуральных цитрусов, 350 мл.
+      </p>
+      <div class="card-bottom">
+        <div class="card-price">220 ₽</div>
+        <button class="add-btn" onclick="addDemoItem('Домашний лимонад', 220)">+ В заказ</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="bottom-demo-bar reveal-el" onclick="openDemoModal('Демо-корзина предзаказа', 'В полной версии сайта при нажатии на оформление формируется готовый список блюд с суммой и сразу отправляется вам в WhatsApp / Telegram или ВК без комиссий агрегаторов!')">
+    <span id="cart-status">Предзаказ • Скидка 20% в будни</span>
+    <strong id="cart-total">0 ₽ →</strong>
+  </div>
+
+  <div id="demo-modal" class="modal-overlay" onclick="closeDemoModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 id="modal-title">Демо-режим</h3>
+      <p id="modal-text"></p>
+      <button class="modal-close" onclick="closeDemoModal()">Понятно, круто!</button>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
